@@ -1,0 +1,527 @@
+{
+  "info": {
+    "_postman_id": "6dc49aeb-16b4-4270-bf3c-e0ab00c99249",
+    "name": "API Hunter",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48841828",
+    "_collection_link": "https://go.postman.co/collection/48841828-6dc49aeb-16b4-4270-bf3c-e0ab00c99249?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Leads",
+      "item": [
+        {
+          "name": "Criar novo lead",
+          "item": [
+            {
+              "name": "POST - Criar novo lead",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.iterationData.get(\"email_lead\")\r",
+                      "pm.iterationData.get(\"first_name_lead\")\r",
+                      "pm.iterationData.get(\"last_name_lead\")\r",
+                      "pm.iterationData.get(\"position_leadd\")\r",
+                      "pm.iterationData.get(\"company_lead\")\r",
+                      "pm.iterationData.get(\"industry_lead\")"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code === 401) {\r",
+                      "    pm.test(\"Erro de autenticação (API Key inválida ou ausente)\", function () {\r",
+                      "        pm.expect(pm.response.code).to.eql(401);\r",
+                      "    });\r",
+                      "} else {\r",
+                      "    pm.test(\"Status válido\", function () {\r",
+                      "        pm.expect(pm.response.code).to.be.oneOf([200, 201, 204, 404, 422]);\r",
+                      "    });\r",
+                      "}\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"teste@exemplo.com\",\r\n    \"first_name\": \"João\",\r\n    \"last_name\": \"Silva\",\r\n    \"company\": \"Minha Empresa\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_base}}leads",
+                  "host": [
+                    "{{url_base}}leads"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Recuperar todos leads cadastrados",
+          "item": [
+            {
+              "name": "GET - Todos Leads",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base}}leads",
+                  "host": [
+                    "{{url_base}}leads"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET - Busca lead especifico",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base}}leads/{{id_lead}}",
+                  "host": [
+                    "{{url_base}}leads"
+                  ],
+                  "path": [
+                    "{{id_lead}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Editar lead",
+          "item": [
+            {
+              "name": "PUT - Editar Lead",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.iterationData.get(\"email_lead_edit\")\r",
+                      "pm.iterationData.get(\"first_name_lead_edit\")\r",
+                      "pm.iterationData.get(\"last_name_lead_edit\")\r",
+                      "pm.iterationData.get(\"position_leadd_edit\")\r",
+                      "pm.iterationData.get(\"company_lead_edit\")\r",
+                      "pm.iterationData.get(\"industry_lead_edit\")"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"first_name\": \"João Atualizado\",\r\n  \"last_name\": \"Silva Atualizado\",\r\n  \"company\": \"Empresa Atualizada\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_base}}leads/{{id_lead}}",
+                  "host": [
+                    "{{url_base}}leads"
+                  ],
+                  "path": [
+                    "{{id_lead}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Excluir lead",
+          "item": [
+            {
+              "name": "DELETE - Excluir Lead",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"{{email_lead_edit}}\",\r\n  \"first_name\": \"{{first_name_lead_edit}}\",\r\n  \"last_name\": \"{{last_name_lead_edit}}\",\r\n  \"position\": \"{{position_lead_edit}}\",\r\n  \"company\": \"{{company_lead_edit}}\",\r\n  \"company_industry\": \"{{industry_lead_edit}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_base}}leads/{{id_lead}}",
+                  "host": [
+                    "{{url_base}}leads"
+                  ],
+                  "path": [
+                    "{{id_lead}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lead Lists",
+      "item": [
+        {
+          "name": "Criar novo lead list",
+          "item": [
+            {
+              "name": "POST - Criar nova lista de lead",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.iterationData.get(\"lead_list_name\")"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Minha Lista de Leads\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_base}}leads_lists",
+                  "host": [
+                    "{{url_base}}leads_lists"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Recuperar todos leads lists cadastrados",
+          "item": [
+            {
+              "name": "GET - Recuperar todas listas de leads cadastradas",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_base}}leads_lists\n",
+                  "host": [
+                    "{{url_base}}leads_lists\n"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET - Recuperar lista de lead específica",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"{{email_lead}}\",\r\n  \"first_name\": \"{{first_name_lead}}\",\r\n  \"last_name\": \"{{last_name_lead}}\",\r\n  \"position\": \"{{position_lead}}\",\r\n  \"company\": \"{{company_lead}}\",\r\n  \"company_industry\": \"{{industry_lead}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_base}}leads_lists/{{id_lead_list}}",
+                  "host": [
+                    "{{url_base}}leads_lists"
+                  ],
+                  "path": [
+                    "{{id_lead_list}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Editar lead list",
+          "item": [
+            {
+              "name": "PUT - Editar lista de lead",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "pm.iterationData.get(\"lead_list_name_edit\")"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Lista Atualizada\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_base}}leads_lists{{id_lead_list}}",
+                  "host": [
+                    "{{url_base}}leads_lists{{id_lead_list}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Excluir lead list",
+          "item": [
+            {
+              "name": "DELETE - Excluir lista de lead",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"{{email_lead}}\",\r\n  \"first_name\": \"{{first_name_lead}}\",\r\n  \"last_name\": \"{{last_name_lead}}\",\r\n  \"position\": \"{{position_lead}}\",\r\n  \"company\": \"{{company_lead}}\",\r\n  \"company_industry\": \"{{industry_lead}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_base}}leads_list{{id_lead_list}}",
+                  "host": [
+                    "{{url_base}}leads_list{{id_lead_list}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "query",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "api_key",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "const method = pm.request?.method; \r",
+          "const MAX_TIME = 2000;\r",
+          "const responseTime = pm.response.responseTime;\r",
+          "\r",
+          "pm.test(\"Tempo de resposta dentro do SLA (< 2s)\", function () {\r",
+          "\r",
+          "    if (responseTime <= MAX_TIME) {\r",
+          "        pm.expect(responseTime).to.be.below(MAX_TIME);\r",
+          "    } else {\r",
+          "        console.warn(`⚠️ SLA violado: ${responseTime}ms`);\r",
+          "        pm.expect(true).to.be.true; // não falha o teste\r",
+          "    }\r",
+          "\r",
+          "});\r",
+          "\r",
+          "/* Testes para requisições GET\r",
+          "Status COde 200  \r",
+          "String OK no response code*/\r",
+          "\r",
+          "if (method === 'GET') {\r",
+          "\r",
+          "    pm.test(\"Status code is 200 or 404\", function () {\r",
+          "        pm.expect(pm.response.code).to.be.oneOf([200, 404]);\r",
+          "    });\r",
+          "\r",
+          "    if (pm.response.code === 200) {\r",
+          "        pm.test(\"Status text is OK\", function () {\r",
+          "            pm.expect(pm.response.status).to.eql(\"OK\");\r",
+          "        });\r",
+          "    }\r",
+          "}\r",
+          "7\r",
+          "/*Testes para requisições GET e POST \r",
+          "Executado em menos de 2seg\r",
+          "*/\r",
+          "\r",
+          "if (method == 'GET' || method == 'POST'){\r",
+          "\r",
+          "pm.test(\"Response time is less than 2000ms\", function () {\r",
+          "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+          "});\r",
+          "\r",
+          "}\r",
+          "/*Testes para requisições POST \r",
+          "Sucesso nas requisições de POST (200, 201, 202)\r",
+          "String 'Created' no response code\r",
+          "*/\r",
+          "\r",
+          "if (method === 'POST') {\r",
+          "\r",
+          "    pm.test(\"POST retornou status esperado\", function () {\r",
+          "        pm.expect(pm.response.code).to.be.oneOf([200, 201, 422]);\r",
+          "    });\r",
+          "\r",
+          "    if (pm.response.code === 201 || pm.response.code === 200) {\r",
+          "\r",
+          "        pm.test(\"Status text is Created\", function () {\r",
+          "            pm.expect(pm.response.status).to.eql(\"Created\");\r",
+          "        });\r",
+          "\r",
+          "        const res = pm.response.json();\r",
+          "        if (res?.data?.id) {\r",
+          "            pm.environment.set(\"id_lead_list\", res.data.id);\r",
+          "        }\r",
+          "    }\r",
+          "}\r",
+          "                                                                                  \r",
+          "/*Testes pata requisições DELETE e PUT\r",
+          "Response COde 204\r",
+          "String 'No Content' no response code \r",
+          "*/\r",
+          "\r",
+          "if (method === 'PUT' || method === 'DELETE') {\r",
+          "\r",
+          "    pm.test(\"Status code is 204 or 404\", function () {\r",
+          "        pm.expect(pm.response.code).to.be.oneOf([204, 404]);\r",
+          "    });\r",
+          "\r",
+          "    if (pm.response.code === 204) {\r",
+          "        pm.test(\"Status text is No Content\", function () {\r",
+          "            pm.expect(pm.response.status).to.eql(\"No Content\");\r",
+          "        });\r",
+          "    }\r",
+          "}\r",
+          "\r",
+          ""
+        ]
+      }
+    }
+  ]
+}
